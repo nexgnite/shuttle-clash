@@ -12,9 +12,20 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;padding:1.1rem 0;position:relative;z-index:2}
 nav .brand{display:flex;align-items:center;gap:.7rem;margin-right:auto;font-weight:700;font-size:1.15rem}
 nav img{width:40px;height:40px;border-radius:10px}
-nav div{display:flex;flex-wrap:wrap;gap:0 1.4rem}
-nav a{text-decoration:none;padding:.55rem 0}nav a:hover{text-decoration:underline}
-nav a[aria-current]{box-shadow:inset 0 -3px var(--coral)}
+nav div{display:flex;flex-wrap:wrap;gap:0 .1rem;margin-inline:-.7rem}
+nav a,footer a{text-decoration:none;transition:background-color .25s,color .25s}
+nav a{padding:.55rem 0}nav img{transition:transform .3s}
+nav div a{position:relative;padding:.55rem .7rem;border-radius:99px}
+nav a[aria-current]::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.15rem;height:3px;border-radius:3px;background:var(--coral)}
+footer a{padding:.3rem .7rem;margin:-.3rem -.7rem;border-radius:99px}
+p a,li a{text-underline-offset:.2em;transition:color .25s}
+/* Only where there is a mouse: on a touch screen the highlight would stay after a tap. */
+@media(hover:hover){
+ nav div a:hover,footer a:hover{background:#f2f6f426;color:#fff}
+ nav .brand:hover img{transform:rotate(-10deg) scale(1.08)}
+ p a:hover,li a:hover{color:var(--gold)}
+ .film button:hover{background:var(--coral);color:var(--night)}
+}
 .court{background:var(--mat);position:relative;overflow:hidden}
 .court>svg{position:absolute;inset:0;width:100%;height:100%;opacity:.34;-webkit-mask:linear-gradient(90deg,transparent 42%,#000 68%);mask:linear-gradient(90deg,transparent 42%,#000 68%)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;min-height:min(44rem,86vh);position:relative;z-index:1}
@@ -30,7 +41,7 @@ img{max-width:100%}
 .pair .phone:last-child{right:0;top:9%}
 .film{overflow:hidden;line-height:0;box-shadow:0 0 0 1px #0d1b2680,0 1.5rem 3rem #0d1b2699}
 .film video{width:100%;height:auto;display:block}
-.film button{position:absolute;right:.8rem;bottom:.8rem;font:700 .95rem/1 inherit;font-family:inherit;color:var(--line);background:#0d1b26d9;border:1px solid var(--soft);border-radius:99px;padding:.8rem 1.1rem;cursor:pointer}
+.film button{position:absolute;right:.8rem;bottom:.8rem;font:700 .95rem/1 inherit;font-family:inherit;color:var(--line);background:#0d1b26d9;border:1px solid var(--soft);border-radius:99px;padding:.8rem 1.1rem;cursor:pointer;transition:background-color .25s,color .25s}
 .film button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .court>.fly{opacity:1;-webkit-mask:none;mask:none;pointer-events:none}
 .shuttle{offset-path:path("M-80 640Q480-220 1280 460");offset-rotate:auto;animation:fly 9s cubic-bezier(.3,.45,.7,.85) infinite}
@@ -71,4 +82,4 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.8rem}footer span{margin-rig
  .court>svg:not(.fly){display:none}.pair{min-height:0;height:auto;width:100%;max-width:24rem;margin:0 auto 2rem;aspect-ratio:1/1.5}.pair .phone{width:50%}.pair .film{width:62%}.pair .phone:first-child{top:0}.pair .phone:last-child{top:7%}
  nav a.opt{display:none}footer span{flex-basis:100%}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav a,nav img,footer a,p a,li a,.film button{transition:none}}
